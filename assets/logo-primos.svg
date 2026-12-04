@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116">
+  <title>Auto Lavado Los Primos</title>
+  <path id="curva" d="M15 94 Q180 61 345 94" fill="none"/>
+  <text x="180" y="39" fill="#1765ad" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="4">AUTO LAVADO</text>
+  <text fill="#c62836" text-anchor="middle" font-family="Georgia,serif" font-size="57" font-weight="bold"><textPath href="#curva" startOffset="50%">Los Primos</textPath></text>
+  <path d="M77 107 Q180 92 283 107" stroke="#1765ad" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
