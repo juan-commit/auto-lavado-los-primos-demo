@@ -1,0 +1,18 @@
+:root { --bg: #0d1929; --panel: #152740; --blue: #87c6ff; --yellow: #ff6977; --line: #354b65; }
+.site-header, .site-footer, .alternate { background: #12223a; }
+.site-brand { padding: .35rem; background: #f5f8fc; border-radius: .4rem; }
+.site-brand .brand-mark { clip-path: none; width: 100%; }
+.hero { background: linear-gradient(90deg, #081426 2%, #081426ed 34%, #08142667 100%), url('./assets/lavado-primos.jpg') center / cover; }
+.hero .outline { background: #12223ae0; }
+.location-map { min-height: 250px; }
+.demo-nav { justify-content: space-between; }
+.panel-title { font-size: clamp(2.7rem, 7vw, 5rem); }
+.client-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.client-grid h2 { font-size: 1.8rem; }
+.client-grid [role=status] { margin: .8rem 0 0; color: var(--blue); }
+.historial { padding-left: 1.4rem; margin-bottom: 1.4rem; }
+.historial li { padding: .4rem 0; overflow-wrap: anywhere; }
+#cliente-nombre { margin: 1rem 0 .25rem; overflow-wrap: anywhere; }
+#mensaje { margin-bottom: 0; }
+@media (max-width: 700px) { .client-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .site-nav .nav-links { gap: .2rem .8rem; flex-wrap: wrap; } }

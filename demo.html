@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-NI"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./primos.css">
+
+<title>Registro de clientes · Los Primos</title></head><body>
+<header class="site-header"><nav class="wrap demo-nav" aria-label="Navegación"><a class="site-brand" href="./index.html"><img class="brand-mark" src="./assets/logo-primos.svg" alt="Auto Lavado Los Primos" width="136" height="44"></a><a class="outline" href="./index.html">Volver al sitio</a></nav></header>
+<main class="wrap section">
+<p class="eyebrow">Demo de operación</p><h1 class="panel-title">Clientes y recompra</h1>
+<p>Usá datos ficticios. Las visitas se guardan en este navegador.</p>
+<div class="client-grid">
+<section class="booking-card"><h2>Registrar cliente</h2>
+<form id="registro">
+<label>Nombre ficticio<input name="name" maxlength="80" required></label>
+<div class="form-grid"><label>Placa ficticia<input name="plate" placeholder="DEMO123" maxlength="16" required></label><label>Teléfono ficticio (opcional)<input name="phone" type="tel" maxlength="24" placeholder="0000 0001"></label></div>
+<label>Servicio<select name="service"></select></label>
+<label>Producto<select name="product"></select></label>
+<label class="consent"><input type="checkbox" name="consent">Permiso de seguimiento simulado</label>
+<div class="actions"><button>Guardar primera visita</button><button class="outline" type="button" id="example">Cargar ejemplo</button></div>
+<p id="registro-estado" role="status"></p>
+</form></section>
+<section class="booking-card" id="clientes"><h2>Buscar cliente</h2>
+<form id="busqueda"><label>Placa o teléfono ficticio<input name="query" required></label><button>Buscar historial</button></form>
+<p id="busqueda-estado" role="status"></p>
+<div id="ficha" hidden>
+<h3 id="cliente-nombre"></h3><p id="cliente-datos" class="muted"></p>
+<ol id="historial" class="historial"></ol>
+<form id="recompra"><label>Servicio de esta visita<select name="service"></select></label><label>Producto de esta visita<select name="product"></select></label><div class="actions"><button>Registrar recompra</button><button class="outline" type="button" id="reminder" hidden>Ver recordatorio</button></div></form>
+<pre id="mensaje" hidden></pre>
+</div></section></div></main>
+<script defer src="./demo.js"></script></body></html>
