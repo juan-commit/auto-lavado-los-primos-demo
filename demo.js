@@ -5,6 +5,56 @@ const byId = id => document.getElementById(id);
 const register = byId('registro');
 const search = byId('busqueda');
 const repeat = byId('recompra');
+
+const login = byId('login');
+const sessionKey = 'los-primos-admin-demo';
+const credentials = { user: 'admin', password: 'los-primos-demo' };
+
+function signedIn() {
+  return sessionStorage.getItem(sessionKey) === '1';
+}
+
+function showAccess() {
+  const active = signedIn();
+  byId('acceso').hidden = active;
+  byId('panel-clientes').hidden = !active;
+}
+
+byId('ejemplo-acceso').addEventListener('click', () => {
+  login.elements.user.value = credentials.user;
+  login.elements.password.value = credentials.password;
+});
+
+login.addEventListener('submit', event => {
+  event.preventDefault();
+  const notice = byId('acceso-estado');
+  if (login.elements.user.value.trim() !== credentials.user ||
+      login.elements.password.value !== credentials.password) {
+    notice.textContent = 'Revisá el usuario y la contraseña de la demo.';
+    return;
+  }
+  sessionStorage.setItem(sessionKey, '1');
+  login.reset();
+  notice.textContent = '';
+  showAccess();
+  byId('panel-heading').focus();
+});
+
+byId('salir').addEventListener('click', () => {
+  sessionStorage.removeItem(sessionKey);
+  selectedPlate = '';
+  register.reset();
+  search.reset();
+  repeat.reset();
+  byId('ficha').hidden = true;
+  byId('recordatorio').hidden = true;
+  byId('whatsapp-recordatorio').removeAttribute('href');
+  byId('registro-estado').textContent = '';
+  byId('busqueda-estado').textContent = '';
+  showAccess();
+  login.elements.user.focus();
+});
+
 const normalizePlate = input => input.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const normalizePhone = input => input.replace(/\D/g, '').replace(/^505(?=\d{8}$)/, '');
 let selectedPlate = '';
@@ -39,7 +89,8 @@ function loadExample(interior = false) {
 function showClient(client, status) {
   selectedPlate = client.plate;
   byId('ficha').hidden = false;
-  byId('mensaje').hidden = true;
+  byId('recordatorio').hidden = true;
+  byId('whatsapp-recordatorio').removeAttribute('href');
   byId('cliente-nombre').textContent = client.name;
   byId('cliente-datos').textContent = [client.plate, client.phone, client.consent ? 'Permiso simulado' : 'Sin permiso de seguimiento'].filter(Boolean).join(' · ');
   const items = [...client.visits].reverse().map(entry => {
@@ -62,6 +113,7 @@ if (example === 'aroma' || example === 'interior') loadExample(example === 'inte
 
 register.addEventListener('submit', event => {
   event.preventDefault();
+  if (!signedIn()) return;
   const status = byId('registro-estado');
   const name = register.elements.name.value.trim();
   const plate = normalizePlate(register.elements.plate.value);
@@ -93,6 +145,7 @@ register.addEventListener('submit', event => {
 
 search.addEventListener('submit', event => {
   event.preventDefault();
+  if (!signedIn()) return;
   const query = search.elements.query.value.trim();
   const phone = /^[+\d\s()-]+$/.test(query) ? normalizePhone(query) : '';
   try {
@@ -111,6 +164,7 @@ search.addEventListener('submit', event => {
 
 repeat.addEventListener('submit', event => {
   event.preventDefault();
+  if (!signedIn()) return;
   const status = byId('busqueda-estado');
   const entry = visit(repeat);
   if (!entry.service && !entry.product) {
@@ -133,12 +187,20 @@ repeat.addEventListener('submit', event => {
 });
 
 byId('reminder').addEventListener('click', () => {
+  if (!signedIn()) return;
   const client = read().find(item => item.plate === selectedPlate);
   if (!client?.consent) return;
-  const message = byId('mensaje');
   const product = [...client.visits].reverse().find(entry => entry.product)?.product;
-  message.textContent = 'Vista previa de prueba\n\nHola, ' + client.name + '. Te saludamos de Auto Lavado Los Primos. ' +
-    (product ? 'Si querés volver a comprar tu ' + product.toLowerCase() + ', podés consultar disponibilidad con nosotros.' :
+  const text = 'Hola, ' + client.name + '. Te saludamos de Auto Lavado Los Primos. ' +
+    (product ? 'Si querés volver a comprar ' + product + ', podés consultar disponibilidad con nosotros.' :
       'Cuando querás volver a lavar tu vehículo, con gusto te atendemos.');
-  message.hidden = false;
+  const phone = client.phone || '';
+  const recipient = /^\d{8}$/.test(phone) ? '505' + phone :
+    (/^[1-9]\d{8,14}$/.test(phone) ? phone : '');
+  byId('mensaje').textContent = 'Vista previa de prueba\n\n' + text;
+  byId('whatsapp-recordatorio').href = 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(text);
+  byId('whatsapp-label').textContent = recipient ? 'Abrir WhatsApp' : 'Elegir contacto en WhatsApp';
+  byId('recordatorio').hidden = false;
 });
+
+showAccess();

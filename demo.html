@@ -1,14 +1,26 @@
 <!doctype html>
 <html lang="es-NI"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./primos.css">
+<link rel="stylesheet" href="./pulso.css">
+<link rel="stylesheet" href="./moderno-primos.css">
 
 <title>Registro de clientes · Los Primos</title></head><body>
-<header class="site-header"><nav class="wrap demo-nav" aria-label="Navegación"><a class="site-brand" href="./index.html"><img class="brand-mark" src="./assets/logo-primos.svg" alt="Auto Lavado Los Primos" width="136" height="44"></a><a class="outline" href="./index.html">Volver al sitio</a></nav></header>
+<header class="site-header"><nav class="wrap nav" aria-label="Navegación"><a class="wordmark" href="./index.html"><img class="brand-mark" src="./assets/logo-primos.svg" alt="Auto Lavado Los Primos" width="136" height="44"></a><a class="outline" href="./index.html">Volver al sitio</a></nav></header>
 <main class="wrap section">
 <p class="eyebrow">Demo de operación</p><h1 class="panel-title">Clientes y recompra</h1>
 <p>Usá datos ficticios. Las visitas se guardan en este navegador.</p>
+<section id="acceso" aria-labelledby="login-title">
+<form id="login">
+<h2 id="login-title">Ingresar como administrador</h2>
+<p>Acceso de prueba para el panel de clientes.</p>
+<label>Usuario<input name="user" autocomplete="username" required></label>
+<label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+<div class="actions"><button type="button" id="ejemplo-acceso" class="outline">Usar datos de demo</button><button class="button">Ingresar</button></div>
+<p id="acceso-estado" role="status"></p>
+</form>
+</section>
+<section id="panel-clientes" hidden>
+<div class="panel-toolbar"><h2 tabindex="-1" id="panel-heading">Panel de administrador</h2><button type="button" class="outline" id="salir">Cerrar sesión</button></div>
 <div class="client-grid">
 <section class="booking-card"><h2>Registrar cliente</h2>
 <form id="registro">
@@ -17,16 +29,22 @@
 <label>Servicio<select name="service"></select></label>
 <label>Producto<select name="product"></select></label>
 <label class="consent"><input type="checkbox" name="consent">Permiso de seguimiento simulado</label>
-<div class="actions"><button>Guardar primera visita</button><button class="outline" type="button" id="example">Cargar ejemplo</button></div>
+<div class="actions"><button class="button">Guardar primera visita</button><button class="outline" type="button" id="example">Cargar ejemplo</button></div>
 <p id="registro-estado" role="status"></p>
 </form></section>
 <section class="booking-card" id="clientes"><h2>Buscar cliente</h2>
-<form id="busqueda"><label>Placa o teléfono ficticio<input name="query" required></label><button>Buscar historial</button></form>
+<form id="busqueda"><label>Placa o teléfono ficticio<input name="query" required></label><button class="button">Buscar historial</button></form>
 <p id="busqueda-estado" role="status"></p>
 <div id="ficha" hidden>
 <h3 id="cliente-nombre"></h3><p id="cliente-datos" class="muted"></p>
 <ol id="historial" class="historial"></ol>
-<form id="recompra"><label>Servicio de esta visita<select name="service"></select></label><label>Producto de esta visita<select name="product"></select></label><div class="actions"><button>Registrar recompra</button><button class="outline" type="button" id="reminder" hidden>Ver recordatorio</button></div></form>
-<pre id="mensaje" hidden></pre>
-</div></section></div></main>
+<form id="recompra"><label>Servicio de esta visita<select name="service"></select></label><label>Producto de esta visita<select name="product"></select></label><div class="actions"><button class="button">Registrar recompra</button><button class="outline" type="button" id="reminder" hidden>Ver recordatorio</button></div></form>
+<div id="recordatorio" class="reminder-box" hidden>
+<pre id="mensaje"></pre>
+<a id="whatsapp-recordatorio" class="button whatsapp-reminder" target="_blank" rel="noopener noreferrer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 18 3.5 21l3.7-.9A9 9 0 1 0 5 18Z"/><path d="M9 8.5c.5 2.7 2.3 4.7 5.2 5.7l1.4-1.4 1.7 1.1c-.2 1.4-1.1 2.2-2.5 2-3.7-.6-7-3.5-7.5-7.1-.1-.9.5-1.5 1.3-1.7Z"/></svg>
+<span id="whatsapp-label">Abrir WhatsApp</span>
+</a>
+</div>
+</div></section></div></section></main>
 <script defer src="./demo.js"></script></body></html>
